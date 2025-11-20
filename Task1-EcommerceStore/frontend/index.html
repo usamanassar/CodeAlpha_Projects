@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - E-commerce Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">ShopHub</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#" id="user-menu">Account</a></li>
+                <li><a href="#" id="cart-toggle" class="cart-btn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count">0</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to ShopHub</h1>
+            <p>Your one-stop shop for amazing products</p>
+            <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                Shop Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2>Categories</h2>
+            <div class="category-grid" id="categories-container"></div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="filter-section">
+                <input type="text" id="search-input" class="search-box" placeholder="Search products...">
+                <select id="category-filter" class="filter-select">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="products-grid" id="products-container"></div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <strong id="cart-total">$0.00</strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="goToCheckout()">Checkout</button>
+            <button class="btn btn-secondary btn-full" onclick="toggleCart()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            <div class="product-detail" id="product-detail-container"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content modal-auth">
+            <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            <div id="auth-container"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div class="checkout-page hidden" id="checkout-page">
+        <div class="container">
+            <h1>Checkout</h1>
+            <form id="checkout-form" onsubmit="submitOrder(event)">
+                <div class="checkout-form">
+                    <h3>Shipping Information</h3>
+                    <input type="email" placeholder="Email" required id="checkout-email">
+                    <input type="tel" placeholder="Phone" required id="checkout-phone">
+                    <textarea placeholder="Shipping Address" required id="checkout-address"></textarea>
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items"></div>
+                    <div class="summary-total">
+                        <strong>Total: $<span id="checkout-total">0</span></strong>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeModals()"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

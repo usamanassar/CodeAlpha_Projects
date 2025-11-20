@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialHub - Social Media Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-logo">SocialHub</div>
+            <div class="nav-search">
+                <input type="text" id="search-users" placeholder="Search users...">
+            </div>
+            <div class="nav-menu">
+                <a href="#" onclick="showPage('feed')">Feed</a>
+                <a href="#" onclick="showPage('explore')">Explore</a>
+                <a href="#" id="profile-link" onclick="showPage('profile')">Profile</a>
+                <a href="#" onclick="handleLogout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="user-card">
+            <div class="user-avatar">👤</div>
+            <div class="user-info" id="sidebar-user-info">
+                <p id="sidebar-username">Guest</p>
+                <small id="sidebar-followers">0 followers</small>
+            </div>
+        </div>
+        <div class="sidebar-stats">
+            <div class="stat">
+                <span class="stat-value" id="sidebar-posts">0</span>
+                <span class="stat-label">Posts</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="sidebar-following">0</span>
+                <span class="stat-label">Following</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Auth Page -->
+        <div class="page" id="auth-page">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                    <h2>Login to SocialHub</h2>
+                    <input type="text" placeholder="Username" id="login-username" required>
+                    <input type="password" placeholder="Password" id="login-password" required>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+
+                <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                    <h2>Join SocialHub</h2>
+                    <input type="text" placeholder="Username" id="register-username" required>
+                    <input type="email" placeholder="Email" id="register-email" required>
+                    <input type="password" placeholder="Password" id="register-password" required>
+                    <input type="password" placeholder="Confirm Password" id="register-confirm" required>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Feed Page -->
+        <div class="page hidden" id="feed-page">
+            <div class="feed-container">
+                <!-- Create Post -->
+                <div class="create-post">
+                    <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+                    <button class="btn btn-primary" onclick="submitPost()">Post</button>
+                </div>
+
+                <!-- Posts Feed -->
+                <div id="posts-feed"></div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page hidden" id="profile-page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="profile-name"></h2>
+                        <p id="profile-bio"></p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span id="profile-posts">0</span>
+                                <span>Posts</span>
+                            </div>
+                            <div class="stat">
+                                <span id="profile-followers">0</span>
+                                <span>Followers</span>
+                            </div>
+                            <div class="stat">
+                                <span id="profile-following">0</span>
+                                <span>Following</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="edit-profile-btn" class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+                    <button id="follow-btn" class="btn btn-primary hidden" onclick="toggleFollow()"></button>
+                </div>
+
+                <!-- User Posts -->
+                <div class="profile-posts">
+                    <h3>Posts</h3>
+                    <div id="user-posts"></div>
+                </div>
+            </div>
+
+            <!-- Edit Profile Modal -->
+            <div class="modal hidden" id="edit-profile-modal">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeEditProfile()">&times;</button>
+                    <h2>Edit Profile</h2>
+                    <input type="text" id="edit-bio" placeholder="Bio">
+                    <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Page -->
+        <div class="page hidden" id="explore-page">
+            <div class="explore-container">
+                <h2>Explore</h2>
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+
+        <!-- User Profile Page (Other Users) -->
+        <div class="page hidden" id="other-profile-page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="other-profile-name"></h2>
+                        <p id="other-profile-bio"></p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span id="other-profile-posts">0</span>
+                                <span>Posts</span>
+                            </div>
+                            <div class="stat">
+                                <span id="other-profile-followers">0</span>
+                                <span>Followers</span>
+                            </div>
+                            <div class="stat">
+                                <span id="other-profile-following">0</span>
+                                <span>Following</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="follow-other-btn" class="btn btn-primary" onclick="toggleFollowOther()">Follow</button>
+                </div>
+
+                <div class="profile-posts">
+                    <h3>Posts</h3>
+                    <div id="other-user-posts"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div class="overlay" id="overlay" onclick="closeModals()"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

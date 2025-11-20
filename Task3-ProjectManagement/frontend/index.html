@@ -1,0 +1,141 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard - Project Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🚀 TaskBoard</h1>
+            <div class="nav-right">
+                <button id="notifications-btn" class="notification-btn">
+                    🔔 <span id="notification-badge">0</span>
+                </button>
+                <div class="user-menu">
+                    <span id="username">User</span>
+                    <button onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Projects</h3>
+                <button class="btn btn-primary btn-full" onclick="showCreateProject()">+ New Project</button>
+                <div id="projects-list"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Auth Page -->
+            <div class="page" id="auth-page">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="tab active" onclick="switchTab('login')">Login</button>
+                        <button class="tab" onclick="switchTab('register')">Register</button>
+                    </div>
+                    <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                        <h2>Login</h2>
+                        <input type="text" placeholder="Username" id="login-username" required>
+                        <input type="password" placeholder="Password" id="login-password" required>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                        <h2>Register</h2>
+                        <input type="text" placeholder="Username" id="register-username" required>
+                        <input type="email" placeholder="Email" id="register-email" required>
+                        <input type="password" placeholder="Password" id="register-password" required>
+                        <input type="password" placeholder="Confirm Password" id="register-confirm" required>
+                        <button type="submit" class="btn btn-primary btn-full">Register</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="page hidden" id="dashboard-page">
+                <div class="page-header">
+                    <h2 id="project-title">Select a Project</h2>
+                    <button id="project-settings-btn" class="btn btn-secondary" onclick="showProjectSettings()" style="display:none;">⚙️ Settings</button>
+                </div>
+
+                <!-- Kanban Board -->
+                <div class="kanban-board" id="kanban-board"></div>
+
+                <!-- Create Task Modal -->
+                <div class="modal hidden" id="create-task-modal">
+                    <div class="modal-content">
+                        <button class="close-btn" onclick="closeModal('create-task-modal')">&times;</button>
+                        <h2>Create Task</h2>
+                        <input type="text" placeholder="Task Title" id="task-title" required>
+                        <textarea placeholder="Description" id="task-description"></textarea>
+                        <select id="task-priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                        <button class="btn btn-primary btn-full" onclick="createTask()">Create Task</button>
+                    </div>
+                </div>
+
+                <!-- Task Detail Modal -->
+                <div class="modal hidden" id="task-detail-modal">
+                    <div class="modal-content">
+                        <button class="close-btn" onclick="closeModal('task-detail-modal')">&times;</button>
+                        <div id="task-detail-content"></div>
+                    </div>
+                </div>
+
+                <!-- Project Settings Modal -->
+                <div class="modal hidden" id="project-settings-modal">
+                    <div class="modal-content">
+                        <button class="close-btn" onclick="closeModal('project-settings-modal')">&times;</button>
+                        <h2>Project Settings</h2>
+                        <div class="form-group">
+                            <label>Project Name:</label>
+                            <input type="text" id="settings-project-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="settings-project-description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Add Members:</label>
+                            <input type="text" id="member-username" placeholder="Username">
+                            <button class="btn btn-secondary" onclick="addMember()">Add Member</button>
+                        </div>
+                        <div id="members-list"></div>
+                        <button class="btn btn-primary btn-full" onclick="saveProjectSettings()">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div class="modal hidden" id="create-project-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('create-project-modal')">&times;</button>
+            <h2>Create New Project</h2>
+            <input type="text" placeholder="Project Name" id="new-project-name" required>
+            <textarea placeholder="Description" id="new-project-description"></textarea>
+            <button class="btn btn-primary btn-full" onclick="createProject()">Create Project</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay hidden" id="overlay" onclick="closeAllModals()"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
